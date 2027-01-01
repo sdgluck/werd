@@ -85,9 +85,9 @@ module.exports.pronunciation = (word, data) => {
   const keys = Object.keys(results)
 
   logHeading`Pronunciation of ${word}`
-  keys.length && keys.forEach((key) => {
-    console.log(`\t${chalk.yellow(key)}: ${results[key]}\n`)
-  })
+  keys.length && console.log(keys.map(key => {
+    return `\t${chalk.yellow(key)}: ${results[key]}`
+  }).join('\n\n'))
 }
 
 module.exports.syllables = (word, data) => {
@@ -103,6 +103,6 @@ module.exports.definitions = (word, data) => {
   logHeading`${word}`
 
   results.length && console.log(results.map((result, i) => {
-    return `\t${i + 1}. ${chalk.yellow(result.partOfSpeech)}, ${result.definition}\n\n`
-  }).join(''))
+    return `\t${i + 1}. ${chalk.yellow(result.partOfSpeech)}, ${result.definition}`
+  }).join('\n\n'))
 }
